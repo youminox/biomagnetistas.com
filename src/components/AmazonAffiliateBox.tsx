@@ -203,6 +203,7 @@ export default function AmazonAffiliateBox({
             </ul>
           </div>
 
+          <div className="md:w-64 shrink-0 rounded-xl bg-white/5 border border-white/15 p-4 text-center space-y-3">
             <a
               href={url}
               target="_blank"
@@ -230,7 +231,7 @@ export default function AmazonAffiliateBox({
       >
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 px-3 py-1 text-xs font-extrabold text-amber-300">
-            ⚔️ Comparativa Directa de Biomagnetismo · Precios y Stock en {storeName}
+            ⚔️ Comparativa Directa de Biomagnetismo · Disponible en {storeName}
           </span>
           <StoreToggle region={region} setRegion={setRegion} dark />
         </div>
@@ -297,6 +298,16 @@ export default function AmazonAffiliateBox({
                   </ul>
                 </div>
 
+                <div className="mt-5 pt-3 border-t border-slate-200/30">
+                  <div className="mb-2.5 flex items-center justify-end text-xs">
+                    <span
+                      className={`text-[11px] font-bold ${
+                        idx === 0 ? "text-teal-700" : "text-teal-300"
+                      }`}
+                    >
+                      ✓ {storeName}
+                    </span>
+                  </div>
                   <a
                     href={url}
                     target="_blank"
@@ -335,6 +346,21 @@ export default function AmazonAffiliateBox({
           <StoreToggle region={region} setRegion={setRegion} />
         </div>
 
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="flex items-start gap-4">
+            <CategoryIcon type={primaryProduct.categoryType} />
+            <div>
+              <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                {primaryProduct.title}
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                {primaryProduct.subtitle}
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
+                <span className="inline-flex items-center gap-1 font-bold text-teal-800">
+                  ✓ Envío oficial desde {storeName}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -383,6 +409,20 @@ export default function AmazonAffiliateBox({
           </div>
         </div>
 
+        <div className="space-y-3.5">
+          {products.slice(0, 2).map((prod) => {
+            const url = buildAmazonUrl(prod, region);
+            return (
+              <div
+                key={prod.id}
+                className="rounded-xl border border-amber-200/80 bg-white p-3.5 shadow-2xs"
+              >
+                <span className="inline-block rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+                  {prod.badge}
+                </span>
+                <h4 className="mt-1.5 text-xs font-extrabold text-slate-900 leading-snug">
+                  {prod.title}
+                </h4>
                 <a
                   href={url}
                   target="_blank"
@@ -478,7 +518,12 @@ export default function AmazonAffiliateBox({
                 </ul>
               </div>
 
-
+              <div className="mt-5 pt-3 border-t border-slate-100">
+                <div className="mb-2.5 flex items-center justify-end text-xs">
+                  <span className="text-[11px] font-semibold text-teal-800">
+                    ✓ Disponible en {storeName}
+                  </span>
+                </div>
                 <a
                   href={url}
                   target="_blank"
