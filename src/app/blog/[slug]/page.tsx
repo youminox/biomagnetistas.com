@@ -13,19 +13,55 @@ export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
 }
 
+const BLOG_CTR_OVERRIDES: Record<string, { title: string; description: string }> = {
+  "biomagnetismo-e-insomnio": {
+    title: "Par Biomagnético para Dormir e Insomnio: Pares, Imanes y Guía",
+    description:
+      "¿Qué pares biomagnéticos se usan para dormir mejor y aliviar el insomnio? Conoce los puntos de rastreo más frecuentes, duración de sesión y evidencia.",
+  },
+  "biomagnetismo-vs-magnetoterapia": {
+    title: "¿Biomagnetismo y Magnetoterapia Es lo Mismo? 5 Diferencias Clave",
+    description:
+      "No son lo mismo: compara el Par Biomagnético (imanes estáticos de >1,000 Gauss) frente a la magnetoterapia de fisioterapia (campos pulsados y evidencia).",
+  },
+  "biomagnetismo-cuantico": {
+    title: "Biomagnetismo Cuántico: Qué Es, Diferencias con Goiz y Evidencia",
+    description:
+      "Análisis claro y sin mitos sobre el llamado biomagnetismo cuántico: en qué se diferencia del Par Biomagnético clásico de Isaac Goiz y qué dice la ciencia.",
+  },
+  "biomagnetismo-a-distancia-funciona": {
+    title: "¿El Biomagnetismo a Distancia Funciona? Análisis Honesto y Límites",
+    description:
+      "¿Realmente funciona una sesión de biomagnetismo a distancia o bioenergética? Revisamos cómo se practica, qué dice la física y cuándo acudir en persona.",
+  },
+  "opiniones-sobre-biomagnetismo": {
+    title: "Biomagnetismo: Opiniones Reales de Pacientes, Ciencia y Límites",
+    description:
+      "Recopilamos opiniones reales sobre el Par Biomagnético, qué resultados reportan los usuarios, qué dice la medicina y cómo elegir un terapeuta serio.",
+  },
+  "isaac-goiz-duran-historia-biomagnetismo": {
+    title: "Dr. Isaac Goiz Durán: Biografía e Historia del Par Biomagnético",
+    description:
+      "Quién fue Isaac Goiz Durán (1941–2021), cómo propuso el primer Par Biomagnético en 1988 en México y cómo evolucionó su escuela en Latinoamérica.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const a = ARTICLE_BY_SLUG[slug];
   if (!a) return {};
   const url = `${SITE_URL}/blog/${a.slug}/`;
+  const override = BLOG_CTR_OVERRIDES[slug];
+  const effectiveTitle = override?.title ?? a.seoTitle;
+  const effectiveDescription = clampDescription(override?.description ?? a.metaDescription);
   return {
-    title: fitTitle(a.seoTitle),
-    description: clampDescription(a.metaDescription),
+    title: fitTitle(effectiveTitle),
+    description: effectiveDescription,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
-      title: a.seoTitle,
-      description: clampDescription(a.metaDescription),
+      title: effectiveTitle,
+      description: effectiveDescription,
       url,
       publishedTime: a.publishedAt,
       modifiedTime: a.updatedAt,

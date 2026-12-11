@@ -6,11 +6,11 @@ import { ARTICLES } from "@/data/blog";
 import { getAllProductosSummaries } from "@/data/productos";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-11-17");
+  const now = new Date("2026-12-11");
   const productosNow = new Date("2026-11-22");
   const productos = getAllProductosSummaries();
   const staticPages = [
-    "", "/blog/", "/productos/", "/curso-biomagnetismo-online/", "/biomagnetista-cerca-de-mi/", "/nosotros/", "/metodologia/",
+    "", "/blog/", "/productos/", "/curso-biomagnetismo-online/", "/biomagnetista-cerca-de-mi/", "/sobre-nosotros/", "/nosotros/", "/metodologia/",
     "/contacto/", "/aviso-medico/", "/divulgacion-de-afiliados/", "/aviso-legal/", "/politica-de-privacidad/", "/politica-de-cookies/",
   ].map((p) => ({ url: `${SITE_URL}${p || "/"}`, lastModified: p === "/productos/" ? productosNow : now, priority: p === "" ? 1 : p === "/productos/" ? 0.9 : 0.5 }));
   return [

@@ -65,7 +65,7 @@ export default function Footer() {
         <div>
           <p className="mb-3 text-sm font-bold uppercase tracking-wider text-white">Legal</p>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/nosotros/" className="hover:text-white">Quiénes somos</Link></li>
+            <li><Link href="/sobre-nosotros/" className="hover:text-white">Sobre nosotros / Quiénes somos</Link></li>
             <li><Link href="/metodologia/" className="hover:text-white">Metodología del ranking</Link></li>
             <li><Link href="/contacto/" className="hover:text-white">Contacto</Link></li>
             <li><Link href="/aviso-medico/" className="hover:text-white">Aviso médico</Link></li>

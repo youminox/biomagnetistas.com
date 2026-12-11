@@ -20,15 +20,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!b) return {};
   const city = CITY_BY_SLUG[b.citySlug];
   const cityName = city?.name ?? "";
-  const candidates = [`${b.name}: biomagnetista en ${cityName}`, `${b.name} (${cityName})`, `${b.name}`];
+  const candidates = [
+    `${b.name} (${cityName}): opiniones y contacto`,
+    `${b.name}: biomagnetista en ${cityName}`,
+    `${b.name} (${cityName})`,
+    `${b.name}`,
+  ];
   const title = b.featured
     ? "Biomagnetismo Bens (Surco, Lima): opiniones y reserva"
-    : (candidates.find((t) => t.length <= 62) ?? candidates[2]);
+    : (candidates.find((t) => t.length <= 62) ?? candidates[3]);
+  const description = b.featured
+    ? clampDescription(b.description)
+    : clampDescription(`Opiniones, dirección, teléfono y sesiones de ${b.name} en ${cityName}. ${b.description}`);
   return {
     title: fitTitle(title),
-    description: clampDescription(b.description),
+    description,
     alternates: { canonical: `${SITE_URL}/biomagnetista/${b.slug}/` },
-    openGraph: { title, images: [`${SITE_URL}${imageFor(b)}`] },
+    openGraph: { title, description, images: [`${SITE_URL}${imageFor(b)}`] },
   };
 }
 
