@@ -66,6 +66,7 @@ export default function Footer() {
           <p className="mb-3 text-sm font-bold uppercase tracking-wider text-white">Legal</p>
           <ul className="space-y-2 text-sm">
             <li><Link href="/sobre-nosotros/" className="hover:text-white">Sobre nosotros / Quiénes somos</Link></li>
+            <li><Link href="/carlos-eden-lingan-borja/" className="hover:text-white">Propietario del sitio (Charlie Lingan)</Link></li>
             <li><Link href="/metodologia/" className="hover:text-white">Metodología del ranking</Link></li>
             <li><Link href="/contacto/" className="hover:text-white">Contacto</Link></li>
             <li><Link href="/aviso-medico/" className="hover:text-white">Aviso médico</Link></li>
@@ -76,8 +77,15 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-slate-800 px-4 py-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Biomagnetistas.com · Titular: {OWNER_NAME}, Lima, Perú ·{" "}
+      <div className="border-t border-slate-800 px-4 py-6 text-center text-xs text-slate-400">
+        © {new Date().getFullYear()} Biomagnetistas.com. Esta web es Propiedad de{" "}
+        <Link
+          href="/carlos-eden-lingan-borja/"
+          className="font-semibold text-white underline decoration-teal-400/60 underline-offset-2 hover:text-teal-300"
+        >
+          CARLOS EDEN LINGAN BORJA
+        </Link>
+        . Lima, Perú ·{" "}
         <a href={`mailto:${OWNER_EMAIL}`} className="hover:text-white">
           {OWNER_EMAIL}
         </a>{" "}

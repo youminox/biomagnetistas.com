@@ -5,7 +5,7 @@ export const SITE_URL = "https://biomagnetistas.com";
 export const SITE_DESCRIPTION =
   "Guía de biomagnetistas en Perú, Latinoamérica, España y EE.UU.: rankings por país y ciudad, valoraciones, precios referenciales y cómo elegir terapeuta de Par Biomagnético.";
 
-export const OWNER_NAME = "Carlos Lingán Borja";
+export const OWNER_NAME = "CARLOS EDEN LINGAN BORJA";
 export const OWNER_CITY = "Lima, Perú";
 export const OWNER_EMAIL = "info@charlielingan.com";
 
